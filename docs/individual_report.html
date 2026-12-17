@@ -202,19 +202,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Real (inflation-adjusted) restaurant spending <strong>did not fall</strong> during either the 2022 or the 2026 oil price shock.</li>
-<li>In 2026, oil prices rose sharply within a few months, but the change in restaurant spending was <strong>ordinary</strong>: about 63% of all months since 1992 saw a smaller change.</li>
-<li>Restaurant prices jumped in 2022, during a period of high overall inflation, but <strong>not in 2026</strong>, when inflation was calmer.</li>
-<li>Even eating out, one of the easiest expenses to cut, held up. This suggests households absorbed the 2026 oil shock without significantly changing their spending.</li>
+<li>Real (inflation-adjusted) restaurant spending did not fall during either the 2022 or the 2026 oil price shock.</li>
+<li>In 2026, oil prices rose sharply within a few months, but the change in restaurant spending was ordinary: about 63% of all months since 1992 saw a smaller change.</li>
+<li>Restaurant prices jumped in 2022, during a period of high overall inflation, but not in 2026, when inflation was calmer.</li>
+<li>At the national level, households kept eating out despite higher fuel costs. However, these overall trends may hide cutbacks among lower-income households or shifts to cheaper restaurants.</li>
 </ul>
+<p><strong>Note on Real Spending:</strong> Throughout this analysis, “real” restaurant spending refers to restaurant sales adjusted for inflation. This allows me to measure changes in how much people actually eat out rather than changes caused simply by higher menu prices. For example, if restaurant sales increase by 5% but menu prices also increase by 5%, real restaurant spending remains roughly unchanged.</p>
 </div>
 </div>
 <section id="crude-awakening-how-did-the-2026-rise-in-oil-prices-influence-u.s.-consumer-spending-and-transportation" class="level2">
 <h2 class="anchored" data-anchor-id="crude-awakening-how-did-the-2026-rise-in-oil-prices-influence-u.s.-consumer-spending-and-transportation">Crude Awakening: How Did the 2026 Rise in Oil Prices Influence U.S. Consumer Spending and Transportation?</h2>
-<p>Our overarching research question is: <em>How did the 2026 rise in oil prices influence U.S. consumer spending and transportation?</em></p>
-<p>Each group member examines a different channel through which an oil price shock can affect households: retail and grocery spending, credit card use, vehicle miles traveled, and public transit ridership. My focus is on restaurant spending:</p>
+<p>Our team’s overarching question is “How increase of the oil prices in 2026 influence U.S consumer spending and transportation?”.</p>
+<p>As oil prices increase, households should spend more on fuel for the same amount of income, so they change their spending patterns like increasing debt, changing transportation. Each group member examines five different channels which oil price can affect households: grocery, credit card use, vehicle miles traveled, and public transit ridership. I focus on restaurant spending.</p>
 <p><strong>How does change in oil prices affect restaurant spending?</strong></p>
-<p>Eating out is one of the first expenses households cut when budgets tighten. Unlike groceries or commuting, a restaurant meal can easily be replaced by cooking at home. If higher gasoline prices leave households with less money for other purchases, restaurants are where we would expect to see the effect first.</p>
+<p>Dining out is one of the first expenses people cut when money gets tight. Unlike groceries or driving, which are difficult to cut because they are necessities, dining out can be more easily replaced by cooking at home. Therefore, if rising oil prices put pressure on household budgets, the effect should appear first and most clearly in restaurant spending. In this sense, restaurant spending serves as an early indicator for our overarching question. If restaurant spending does not decrease, it is difficult to expect people to cut other expenses that are harder to reduce.</p>
 <p>Previous research supports this expectation. Gicheva, Hastings, and Villas-Boas (2010) find that when gasoline prices rise, consumers shift spending away from food away from home and toward groceries. This raises the question of whether higher oil prices still change how much people spend at restaurants in 2026.</p>
 <p>To explore this relationship, I take three approaches:</p>
 <ol type="1">
@@ -288,7 +289,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>I download data starting in January 2021 so that year-over-year changes can be calculated from January 2022, the start of the period I analyze. Restaurant sales are reported in dollars, so I divide them by the restaurant CPI to remove the effect of rising menu prices. The result, <em>real restaurant sales</em>, measures how much people actually ate out rather than how much prices went up.</p>
 <section id="national-data" class="level3">
 <h3 class="anchored" data-anchor-id="national-data">National data</h3>
 <div class="cell">
@@ -320,53 +320,98 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"data"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(national_raw, <span class="st">"data/national_raw.csv"</span>)</span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(national_raw, series_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(national_raw, series_id) <span class="sc">|&gt;</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"FRED series"</span>, <span class="st">"Months of data"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 2
-  series_id        n
-  &lt;chr&gt;        &lt;int&gt;
-1 CPIAUCSL        71
-2 CUSR0000SEFV    71
-3 MCOILWTICO      71
-4 MRTSSM722USS    69</code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">FRED series</th>
+<th style="text-align: right;">Months of data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CPIAUCSL</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CUSR0000SEFV</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MCOILWTICO</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MRTSSM722USS</td>
+<td style="text-align: right;">70</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<p>Restaurant sales have two fewer months than the other series because the Census Bureau publishes retail sales with a delay, so the most recent months are not yet available.</p>
+<p>I collected data starting in January 2021 to calculate year-over-year changes from January 2022. Restaurant sales are measured in dollars and can increase simply because of higher menu prices. To account for inflation I divided restaurant sales by the CPI for food away from home and set January 2021 as the base period with a value of 1. I used this CPI instead of the overall CPI because restaurant prices have increased at a different rate since 2021. Real restaurant sales therefore reflect changes in restaurant spending after adjusting for inflation.</p>
 </section>
 <section id="city-data" class="level3">
 <h3 class="anchored" data-anchor-id="city-data">City data</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>city_ids <span class="ot">=</span> <span class="fu">c</span>(</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"New York"</span> <span class="ot">=</span> <span class="st">"CUURA101SEFV"</span>,  <span class="co"># monthly</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Chicago"</span>  <span class="ot">=</span> <span class="st">"CUURA207SEFV"</span>,  <span class="co"># monthly</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Dallas"</span>   <span class="ot">=</span> <span class="st">"CUURA316SEFV"</span>,  <span class="co"># bimonthly</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Houston"</span>  <span class="ot">=</span> <span class="st">"CUURA318SEFV"</span>   <span class="co"># bimonthly</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>city_raw <span class="ot">=</span> <span class="fu">imap_dfr</span>(city_ids, <span class="cf">function</span>(id, city) {</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fredr</span>(<span class="at">series_id =</span> id, <span class="at">observation_start =</span> data_start) <span class="sc">|&gt;</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">city =</span> city)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>}) <span class="sc">|&gt;</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(date, city, series_id, <span class="at">fafh_cpi =</span> value)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(city_raw, <span class="st">"data/city_raw.csv"</span>)</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>city_raw <span class="sc">|&gt;</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(city) <span class="sc">|&gt;</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(),</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(fafh_cpi)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>city_ids <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"New York"</span> <span class="ot">=</span> <span class="st">"CUURA101SEFV"</span>,  <span class="co"># monthly</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Chicago"</span>  <span class="ot">=</span> <span class="st">"CUURA207SEFV"</span>,  <span class="co"># monthly</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Dallas"</span>   <span class="ot">=</span> <span class="st">"CUURA316SEFV"</span>,  <span class="co"># bimonthly</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Houston"</span>  <span class="ot">=</span> <span class="st">"CUURA318SEFV"</span>   <span class="co"># bimonthly</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>city_raw <span class="ot">=</span> <span class="fu">imap_dfr</span>(city_ids, <span class="cf">function</span>(id, city) {</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fredr</span>(<span class="at">series_id =</span> id, <span class="at">observation_start =</span> data_start) <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">city =</span> city)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>}) <span class="sc">|&gt;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(date, city, series_id, <span class="at">fafh_cpi =</span> value)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(city_raw, <span class="st">"data/city_raw.csv"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>city_raw <span class="sc">|&gt;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(city) <span class="sc">|&gt;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(fafh_cpi))) <span class="sc">|&gt;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"City"</span>, <span class="st">"Months"</span>, <span class="st">"Missing months"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 3
-  city         n missing
-  &lt;chr&gt;    &lt;int&gt;   &lt;int&gt;
-1 Chicago     71       1
-2 Dallas      71      36
-3 Houston     70      36
-4 New York    71       1</code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">City</th>
+<th style="text-align: right;">Months</th>
+<th style="text-align: right;">Missing months</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Chicago</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dallas</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Houston</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">New York</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <p>Dallas and Houston show about 36 missing months because they are surveyed only every other month, not because data were lost. New York and Chicago are each missing one month, October 2025, which I address in the next section.</p>
@@ -374,53 +419,113 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="data-cleaning" class="level2">
 <h2 class="anchored" data-anchor-id="data-cleaning">Data Cleaning</h2>
-<p>Before analysis, I checked every series for missing months and gaps. Two data quality issues stood out.</p>
-<p><strong>1. A missing month caused by the government shutdown (recording quality).</strong> The national CPI series have no value for October 2025. The Bureau of Labor Statistics could not collect price data during the federal government shutdown that fall, so that month was never published. Because prices change gradually from month to month, I filled this single gap with the midpoint of September and November 2025 (linear interpolation) and flagged the month as imputed. Without this step, the inflation adjustment for restaurant sales would break for that month.</p>
-<p><strong>2. Cities surveyed on different schedules (sampling quality).</strong> BLS collects restaurant prices every month in New York and Chicago, but only every other month in Dallas and Houston. For New York and Chicago, I filled the October 2025 gap in the same way as the national data. For Dallas and Houston, I did <em>not</em> fill the missing months: filling every other month would mean making up half of the data. Instead, I only use months that were actually observed and compare each one with the same month a year earlier. Because BLS surveys the same months every year, this year-over-year comparison is always available.</p>
-<p>City restaurant prices are also not seasonally adjusted, so year-over-year changes are the fairest way to compare cities with each other and with the national average.</p>
-<p>Finally, I divide restaurant sales by the restaurant CPI to create <em>real restaurant sales</em>, and divide the oil price by the overall CPI to create a <em>real oil price</em>. Both are measured in January 2021 prices.</p>
+<p>Before analysis, I checked all missing months and gaps in all series. Two data quality issues stood out to me.</p>
+<p><strong>A missing month caused by the government shutdown (recording quality).</strong> The national CPI data for October 2025 is missing because of the government shutdown. BLS was not able to collect price data that month. I used linear interpolation to fill the missing value with the average of September and November. I chose this method because prices do not usually change much within a month. My analysis compares three-month averages. Removing October would affect six comparison periods. I created a column called cpi_imputed to indicate which value was estimated. This step was necessary to calculate real restaurant sales for October 2025.</p>
+<p><strong>Cities surveyed on different schedules (sampling quality).</strong> BLS collects restaurant price data every month in New York and Chicago. However, data for Dallas and Houston are collected every two months. I calculated the percentage of months with available data for each city. I classified cities with more than 80% as monthly and the rest as bimonthly. This allows the code to identify the schedule for each city automatically. I filled the missing values for October 2025 in New York and Chicago using linear interpolation. I did not do the same for Dallas and Houston because almost half of the data would be estimated. Instead I used only the observed values. I compared each month with the same month in the previous year. This works because BLS collects data in the same months every year.</p>
+<p>City restaurant prices are not adjusted in season, so year-over-year changes are the fairest method to compare cities with each other and with national average.</p>
+<p>Finally, I divide restaurant sales by the restaurant CPI to create real restaurant sales, and divide the oil price by the overall CPI to create a real oil price. Both are measured in January 2021 prices.</p>
 <section id="national-data-1" class="level3">
 <h3 class="anchored" data-anchor-id="national-data-1">National data</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>interp <span class="ot">=</span> <span class="cf">function</span>(x) <span class="fu">approx</span>(<span class="fu">seq_along</span>(x), x, <span class="at">xout =</span> <span class="fu">seq_along</span>(x))<span class="sc">$</span>y</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>clean <span class="ot">=</span> national_raw <span class="sc">|&gt;</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> series_id, <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(date) <span class="sc">|&gt;</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">cpi_imputed  =</span> <span class="fu">is.na</span>(CPIAUCSL) <span class="sc">|</span> <span class="fu">is.na</span>(CUSR0000SEFV),</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(<span class="fu">c</span>(CPIAUCSL, CUSR0000SEFV), interp),</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">real_sales =</span> MRTSSM722USS <span class="sc">/</span> (CUSR0000SEFV <span class="sc">/</span> <span class="fu">first</span>(CUSR0000SEFV)),</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">real_oil   =</span> MCOILWTICO   <span class="sc">/</span> (CPIAUCSL     <span class="sc">/</span> <span class="fu">first</span>(CPIAUCSL))</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">nominal_sales =</span> MRTSSM722USS,</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fafh_cpi      =</span> CUSR0000SEFV,</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">oil           =</span> MCOILWTICO,</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">cpi           =</span> CPIAUCSL</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>clean <span class="sc">|&gt;</span></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start) <span class="sc">|&gt;</span></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(date, oil, real_oil, nominal_sales, real_sales, cpi_imputed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>interp <span class="ot">=</span> <span class="cf">function</span>(x) <span class="fu">approx</span>(<span class="fu">seq_along</span>(x), x, <span class="at">xout =</span> <span class="fu">seq_along</span>(x))<span class="sc">$</span>y</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>clean <span class="ot">=</span> national_raw <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> series_id, <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(date) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">cpi_imputed  =</span> <span class="fu">is.na</span>(CPIAUCSL) <span class="sc">|</span> <span class="fu">is.na</span>(CUSR0000SEFV),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(<span class="fu">c</span>(CPIAUCSL, CUSR0000SEFV), interp),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">real_sales =</span> MRTSSM722USS <span class="sc">/</span> (CUSR0000SEFV <span class="sc">/</span> <span class="fu">first</span>(CUSR0000SEFV)),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">real_oil   =</span> MCOILWTICO   <span class="sc">/</span> (CPIAUCSL     <span class="sc">/</span> <span class="fu">first</span>(CPIAUCSL))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">nominal_sales =</span> MRTSSM722USS,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fafh_cpi      =</span> CUSR0000SEFV,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">oil           =</span> MCOILWTICO,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">cpi           =</span> CPIAUCSL</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>clean <span class="sc">|&gt;</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start) <span class="sc">|&gt;</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(date, oil, real_oil, nominal_sales, real_sales, cpi_imputed) <span class="sc">|&gt;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">1</span>,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>               <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Month"</span>, <span class="st">"Oil (USD)"</span>, <span class="st">"Real oil (USD)"</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"Sales (USD mn)"</span>, <span class="st">"Real sales (USD mn)"</span>, <span class="st">"CPI imputed"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 59 × 6
-   date         oil real_oil nominal_sales real_sales cpi_imputed
-   &lt;date&gt;     &lt;dbl&gt;    &lt;dbl&gt;         &lt;dbl&gt;      &lt;dbl&gt; &lt;lgl&gt;      
- 1 2022-01-01  83.2     77.4         67818     63766. FALSE      
- 2 2022-02-01  91.6     84.6         70713     66196. FALSE      
- 3 2022-03-01 108.      99.1         72679     67865. FALSE      
- 4 2022-04-01 102.      92.7         75135     69753. FALSE      
- 5 2022-05-01 110.      98.8         75804     69857. FALSE      
- 6 2022-06-01 115.     102.          76164     69532. FALSE      
- 7 2022-07-01 102.      90.5         75711     68637. FALSE      
- 8 2022-08-01  93.7     83.4         77315     69489. FALSE      
- 9 2022-09-01  84.3     74.7         77129     68673. FALSE      
-10 2022-10-01  87.6     77.2         77788     68617. FALSE      
-# ℹ 49 more rows</code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 12%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 24%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Month</th>
+<th style="text-align: right;">Oil (USD)</th>
+<th style="text-align: right;">Real oil (USD)</th>
+<th style="text-align: right;">Sales (USD mn)</th>
+<th style="text-align: right;">Real sales (USD mn)</th>
+<th style="text-align: left;">CPI imputed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2022-01-01</td>
+<td style="text-align: right;">83.2</td>
+<td style="text-align: right;">77.4</td>
+<td style="text-align: right;">67818</td>
+<td style="text-align: right;">63765.7</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2022-02-01</td>
+<td style="text-align: right;">91.6</td>
+<td style="text-align: right;">84.6</td>
+<td style="text-align: right;">70713</td>
+<td style="text-align: right;">66195.8</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2022-03-01</td>
+<td style="text-align: right;">108.5</td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: right;">72679</td>
+<td style="text-align: right;">67865.1</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2022-04-01</td>
+<td style="text-align: right;">101.8</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;">75135</td>
+<td style="text-align: right;">69753.0</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2022-05-01</td>
+<td style="text-align: right;">109.6</td>
+<td style="text-align: right;">98.8</td>
+<td style="text-align: right;">75804</td>
+<td style="text-align: right;">69857.4</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2022-06-01</td>
+<td style="text-align: right;">114.8</td>
+<td style="text-align: right;">102.3</td>
+<td style="text-align: right;">76164</td>
+<td style="text-align: right;">69531.9</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </section>
@@ -429,74 +534,104 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>city_clean <span class="ot">=</span> city_raw <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(city, date) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(city) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">survey   =</span> <span class="fu">if_else</span>(<span class="fu">mean</span>(<span class="sc">!</span><span class="fu">is.na</span>(fafh_cpi)) <span class="sc">&gt;</span> <span class="fl">0.8</span>, <span class="st">"monthly"</span>, <span class="st">"bimonthly"</span>),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">imputed  =</span> survey <span class="sc">==</span> <span class="st">"monthly"</span> <span class="sc">&amp;</span> <span class="fu">is.na</span>(fafh_cpi),</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">fafh_cpi =</span> <span class="cf">if</span> (<span class="fu">first</span>(survey) <span class="sc">==</span> <span class="st">"monthly"</span>) <span class="fu">interp</span>(fafh_cpi) <span class="cf">else</span> fafh_cpi</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>city_clean <span class="ot">=</span> city_clean <span class="sc">|&gt;</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    city_clean <span class="sc">|&gt;</span> <span class="fu">transmute</span>(city, <span class="at">date =</span> date <span class="sc">+</span> <span class="fu">years</span>(<span class="dv">1</span>), <span class="at">cpi_last_year =</span> fafh_cpi),</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"city"</span>, <span class="st">"date"</span>)</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">yoy =</span> <span class="dv">100</span> <span class="sc">*</span> (fafh_cpi <span class="sc">/</span> cpi_last_year <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>city_clean <span class="sc">|&gt;</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start) <span class="sc">|&gt;</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(city, survey) <span class="sc">|&gt;</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">months_with_yoy =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(yoy)),</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>            <span class="at">imputed_months  =</span> <span class="fu">sum</span>(imputed), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>city_clean <span class="ot">=</span> city_raw <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(city, date) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(city) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">survey   =</span> <span class="fu">if_else</span>(<span class="fu">mean</span>(<span class="sc">!</span><span class="fu">is.na</span>(fafh_cpi)) <span class="sc">&gt;</span> <span class="fl">0.8</span>, <span class="st">"monthly"</span>, <span class="st">"bimonthly"</span>),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">imputed  =</span> survey <span class="sc">==</span> <span class="st">"monthly"</span> <span class="sc">&amp;</span> <span class="fu">is.na</span>(fafh_cpi),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">fafh_cpi =</span> <span class="cf">if</span> (<span class="fu">first</span>(survey) <span class="sc">==</span> <span class="st">"monthly"</span>) <span class="fu">interp</span>(fafh_cpi) <span class="cf">else</span> fafh_cpi</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>city_clean <span class="ot">=</span> city_clean <span class="sc">|&gt;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    city_clean <span class="sc">|&gt;</span> <span class="fu">transmute</span>(city, <span class="at">date =</span> date <span class="sc">+</span> <span class="fu">years</span>(<span class="dv">1</span>), <span class="at">cpi_last_year =</span> fafh_cpi),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"city"</span>, <span class="st">"date"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">yoy =</span> <span class="dv">100</span> <span class="sc">*</span> (fafh_cpi <span class="sc">/</span> cpi_last_year <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>city_clean <span class="sc">|&gt;</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start) <span class="sc">|&gt;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(city, survey) <span class="sc">|&gt;</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">months_with_yoy =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(yoy)),</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>            <span class="at">imputed_months  =</span> <span class="fu">sum</span>(imputed), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"City"</span>, <span class="st">"Survey"</span>, <span class="st">"Months with YoY"</span>, <span class="st">"Imputed months"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 4
-  city     survey    months_with_yoy imputed_months
-  &lt;chr&gt;    &lt;chr&gt;               &lt;int&gt;          &lt;int&gt;
-1 Chicago  monthly                59              1
-2 Dallas   bimonthly              28              0
-3 Houston  bimonthly              27              0
-4 New York monthly                59              1</code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">City</th>
+<th style="text-align: left;">Survey</th>
+<th style="text-align: right;">Months with YoY</th>
+<th style="text-align: right;">Imputed months</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Chicago</td>
+<td style="text-align: left;">monthly</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dallas</td>
+<td style="text-align: left;">bimonthly</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Houston</td>
+<td style="text-align: left;">bimonthly</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">New York</td>
+<td style="text-align: left;">monthly</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </section>
 </section>
 <section id="exploratory-data-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h2>
-<p>I start by looking at how oil prices and restaurant spending moved together from 2022 to 2026. Two oil price shocks stand out in this period: spring 2022, after Russia’s invasion of Ukraine, and spring 2026. The shaded areas in the charts below mark these two episodes.</p>
+<p>I first looked at how oil prices and restaurant spending changed from 2022 to 2026. There were two major spikes in oil prices during this period. The first was in spring 2022 after Russia invaded Ukraine. The second was in spring 2026. The shaded areas in the graphs below show these two periods.</p>
 <section id="national-oil-price-vs.-real-restaurant-spending" class="level3">
 <h3 class="anchored" data-anchor-id="national-oil-price-vs.-real-restaurant-spending">National: oil price vs.&nbsp;real restaurant spending</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>shocks <span class="ot">=</span> <span class="fu">tibble</span>(</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">start =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2022-03-01"</span>, <span class="st">"2026-03-01"</span>)),</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">end   =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2022-06-01"</span>, <span class="st">"2026-05-01"</span>))</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>national_plot <span class="ot">=</span> clean <span class="sc">|&gt;</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start) <span class="sc">|&gt;</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    date,</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Real oil price (WTI)</span><span class="st">`</span>  <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> real_oil   <span class="sc">/</span> <span class="fu">first</span>(real_oil),</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Real restaurant sales</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> real_sales <span class="sc">/</span> <span class="fu">first</span>(real_sales)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>date, <span class="at">names_to =</span> <span class="st">"series"</span>, <span class="at">values_to =</span> <span class="st">"index"</span>)</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(national_plot, <span class="fu">aes</span>(date, index, <span class="at">color =</span> series)) <span class="sc">+</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rect</span>(<span class="at">data =</span> shocks, <span class="fu">aes</span>(<span class="at">xmin =</span> start, <span class="at">xmax =</span> end, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>),</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>, <span class="at">fill =</span> <span class="st">"grey60"</span>, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">100</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> series, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Real restaurant sales did not fall during either oil shock"</span>,</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Index, Jan 2022 = 100, inflation-adjusted. Shaded: 2022 and 2026 oil shocks"</span>,</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Index"</span>, <span class="at">caption =</span> <span class="st">"Source: FRED (EIA, Census Bureau, BLS)"</span>) <span class="sc">+</span></span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>shocks <span class="ot">=</span> <span class="fu">tibble</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">start =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2022-03-01"</span>, <span class="st">"2026-03-01"</span>)),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">end   =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2022-06-01"</span>, <span class="st">"2026-05-01"</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>national_plot <span class="ot">=</span> clean <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start) <span class="sc">|&gt;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    date,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Real oil price (WTI)</span><span class="st">`</span>  <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> real_oil   <span class="sc">/</span> <span class="fu">first</span>(real_oil),</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Real restaurant sales</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> real_sales <span class="sc">/</span> <span class="fu">first</span>(real_sales)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>date, <span class="at">names_to =</span> <span class="st">"series"</span>, <span class="at">values_to =</span> <span class="st">"index"</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(national_plot, <span class="fu">aes</span>(date, index, <span class="at">color =</span> series)) <span class="sc">+</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rect</span>(<span class="at">data =</span> shocks, <span class="fu">aes</span>(<span class="at">xmin =</span> start, <span class="at">xmax =</span> end, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>),</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>, <span class="at">fill =</span> <span class="st">"grey60"</span>, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">100</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> series, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Real restaurant sales did not fall during either oil shock"</span>,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Index, Jan 2022 = 100, inflation-adjusted. Shaded: 2022 and 2026 oil shocks"</span>,</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Index"</span>, <span class="at">caption =</span> <span class="st">"Source: FRED (EIA, Census Bureau, BLS)"</span>) <span class="sc">+</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -506,35 +641,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Both series are shown as an index, with January 2022 set to 100, so they can be compared on the same scale.</p>
-<p>Real oil prices rose about 30% in early 2022 and about 70% in spring 2026. Yet real restaurant sales did not fall in either episode. In 2022, restaurant spending rose sharply, but this coincided with the recovery from COVID-19 as people returned to restaurants after the winter wave. In 2026, spending was flat just before the shock and then rose steadily, reaching its highest level of the period by late 2026.</p>
-<p>One pattern worth noting is a spike in January 2023 that quickly reverses. Single-month jumps like this are common in monthly retail data and do not reflect a lasting change, which is why my analysis compares three-month averages rather than individual months.</p>
+<p>Both indices are set to 100 in January 2022 so they can be compared on the same basis.</p>
+<p>Real oil prices increased by approximately 30% in early 2022 and 70% in spring 2026. However, real restaurant sales did not decrease during either period. Although restaurant spending increased sharply in 2022, it coincided with the recovery from the winter COVID-19 wave as people returned to restaurants. In 2026 restaurant spending was flat right before the shock and then increased steadily. It reached its highest level during the study period by late 2026.</p>
+<p>One noticeable pattern is the spike in January 2023 followed by a quick reversal. This kind of short-term spike is common in monthly retail data and does not indicate a lasting change. Therefore, my analysis compares three-month averages rather than individual months.</p>
 </section>
 <section id="cities-restaurant-price-inflation" class="level3">
 <h3 class="anchored" data-anchor-id="cities-restaurant-price-inflation">Cities: restaurant price inflation</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>us_yoy <span class="ot">=</span> clean <span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(date) <span class="sc">|&gt;</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">yoy =</span> <span class="dv">100</span> <span class="sc">*</span> (fafh_cpi <span class="sc">/</span> <span class="fu">lag</span>(fafh_cpi, <span class="dv">12</span>) <span class="sc">-</span> <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(date, <span class="at">city =</span> <span class="st">"U.S. (national)"</span>, yoy, <span class="at">survey =</span> <span class="st">"monthly"</span>)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>city_plot <span class="ot">=</span> city_clean <span class="sc">|&gt;</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(date, city, yoy, survey) <span class="sc">|&gt;</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(us_yoy) <span class="sc">|&gt;</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start, <span class="sc">!</span><span class="fu">is.na</span>(yoy))</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(city_plot, <span class="fu">aes</span>(date, yoy, <span class="at">color =</span> city)) <span class="sc">+</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rect</span>(<span class="at">data =</span> shocks, <span class="fu">aes</span>(<span class="at">xmin =</span> start, <span class="at">xmax =</span> end, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>),</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>, <span class="at">fill =</span> <span class="st">"grey60"</span>, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">shape =</span> survey), <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Restaurant price inflation by city"</span>,</span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Food-away-from-home CPI, % change from a year earlier. Shaded: 2022 and 2026 oil shocks"</span>,</span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Year-over-year change (%)"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="st">"BLS survey"</span>,</span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Dallas and Houston are surveyed every other month. Source: FRED (BLS)"</span>) <span class="sc">+</span></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>us_yoy <span class="ot">=</span> clean <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(date) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">yoy =</span> <span class="dv">100</span> <span class="sc">*</span> (fafh_cpi <span class="sc">/</span> <span class="fu">lag</span>(fafh_cpi, <span class="dv">12</span>) <span class="sc">-</span> <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(date, <span class="at">city =</span> <span class="st">"U.S. (national)"</span>, yoy, <span class="at">survey =</span> <span class="st">"monthly"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>city_plot <span class="ot">=</span> city_clean <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(date, city, yoy, survey) <span class="sc">|&gt;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(us_yoy) <span class="sc">|&gt;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start, <span class="sc">!</span><span class="fu">is.na</span>(yoy))</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(city_plot, <span class="fu">aes</span>(date, yoy, <span class="at">color =</span> city)) <span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rect</span>(<span class="at">data =</span> shocks, <span class="fu">aes</span>(<span class="at">xmin =</span> start, <span class="at">xmax =</span> end, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>),</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>, <span class="at">fill =</span> <span class="st">"grey60"</span>, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">shape =</span> survey), <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Restaurant price inflation by city"</span>,</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Food-away-from-home CPI, % change from a year earlier. Shaded: 2022 and 2026 oil shocks"</span>,</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Year-over-year change (%)"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="st">"BLS survey"</span>,</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Dallas and Houston are surveyed every other month. Source: FRED (BLS)"</span>) <span class="sc">+</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -545,48 +680,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"city_plot.png"</span>, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">7</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"city_plot.png"</span>, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">7</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>This chart shows how fast restaurant prices rose in each city compared with a year earlier. Circles mark Dallas and Houston, which are surveyed every other month, and triangles mark cities surveyed monthly.</p>
-<p>The two oil shocks look very different. In 2022, restaurant prices rose quickly everywhere, peaking at over 12% in Houston and Dallas, but this was also a period of the highest overall inflation in four decades. In 2026, no city saw restaurant prices jump during the shock, and the national rate stayed near 3–4%.</p>
-<p>Chicago is an interesting exception. Its restaurant inflation climbed to over 7% in early 2026, but it peaked <em>before</em> oil prices spiked and fell during the shock. This suggests local factors, such as labor costs, rather than oil prices drove the increase.</p>
+<p>This graph shows how fast restaurant prices rose in each city compared to a year ago. Circles represent Dallas and Houston where data are collected every two months. Triangles represent New York and Chicago where data are collected every month.</p>
+<p>The two oil price shocks show very different patterns. In 2022 restaurant prices increased rapidly in all cities and even exceeded 12% in Dallas and Houston. However, overall inflation was also at its highest level in 40 years during this period. In 2026 none of the cities experienced a sharp increase in restaurant prices during the oil price shock. The national rate stayed between 3% and 4%.</p>
+<p>Chicago is an interesting exception. Although restaurant price inflation in Chicago was over 7% in early 2026, it peaked before the oil price spike and actually decreased during the shock. I think this suggests that local factors such as labor costs may have contributed more to the increase than oil prices.</p>
 </section>
 <section id="oil-prices-and-restaurant-spending-in-actual-dollars" class="level3">
 <h3 class="anchored" data-anchor-id="oil-prices-and-restaurant-spending-in-actual-dollars">Oil prices and restaurant spending in actual dollars</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>team_style <span class="ot">=</span> clean <span class="sc">|&gt;</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start) <span class="sc">|&gt;</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">real_sales_bn =</span> nominal_sales <span class="sc">/</span> (fafh_cpi <span class="sc">/</span> <span class="fu">first</span>(fafh_cpi)) <span class="sc">/</span> <span class="dv">1000</span>)</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>theme_team <span class="ot">=</span> <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>())</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>p_oil <span class="ot">=</span> <span class="fu">ggplot</span>(team_style, <span class="fu">aes</span>(date, oil)) <span class="sc">+</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#B5574B"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"WTI Crude Oil Price"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Dollars per barrel"</span>) <span class="sc">+</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  theme_team</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>p_sales <span class="ot">=</span> <span class="fu">ggplot</span>(team_style, <span class="fu">aes</span>(date, real_sales_bn)) <span class="sc">+</span></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#3E6E7E"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Real Restaurant Sales"</span>, <span class="at">x =</span> <span class="st">"Year"</span>,</span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Billions (Jan 2022 dollars)"</span>) <span class="sc">+</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  theme_team</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>p_oil <span class="sc">/</span> p_sales <span class="sc">+</span></span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(</span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">title    =</span> <span class="st">"Oil Prices and Restaurant Spending in the U.S."</span>,</span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">paste0</span>(<span class="st">"Monthly trends | January 2022 - "</span>,</span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">format</span>(<span class="fu">max</span>(team_style<span class="sc">$</span>date[<span class="sc">!</span><span class="fu">is.na</span>(team_style<span class="sc">$</span>real_sales_bn)]), <span class="st">"%B %Y"</span>)),</span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption  =</span> <span class="st">"Sources: EIA (oil prices); Census Bureau and BLS (restaurant sales, inflation-adjusted), via FRED"</span>,</span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">theme =</span> <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">20</span>),</span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>                  <span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"grey40"</span>))</span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>team_style <span class="ot">=</span> clean <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(date <span class="sc">&gt;=</span> show_start) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">real_sales_bn =</span> nominal_sales <span class="sc">/</span> (fafh_cpi <span class="sc">/</span> <span class="fu">first</span>(fafh_cpi)) <span class="sc">/</span> <span class="dv">1000</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>theme_team <span class="ot">=</span> <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>p_oil <span class="ot">=</span> <span class="fu">ggplot</span>(team_style, <span class="fu">aes</span>(date, oil)) <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#B5574B"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"WTI Crude Oil Price"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Dollars per barrel"</span>) <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  theme_team</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>p_sales <span class="ot">=</span> <span class="fu">ggplot</span>(team_style, <span class="fu">aes</span>(date, real_sales_bn)) <span class="sc">+</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#3E6E7E"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Real Restaurant Sales"</span>, <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Billions (Jan 2022 dollars)"</span>) <span class="sc">+</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  theme_team</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>p_oil <span class="sc">/</span> p_sales <span class="sc">+</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">title    =</span> <span class="st">"Oil Prices and Restaurant Spending in the U.S."</span>,</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">paste0</span>(<span class="st">"Monthly trends | January 2022 - "</span>,</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">format</span>(<span class="fu">max</span>(team_style<span class="sc">$</span>date[<span class="sc">!</span><span class="fu">is.na</span>(team_style<span class="sc">$</span>real_sales_bn)]), <span class="st">"%B %Y"</span>)),</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption  =</span> <span class="st">"Sources: EIA (oil prices); Census Bureau and BLS (restaurant sales, inflation-adjusted), via FRED"</span>,</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">theme =</span> <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">20</span>),</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>                  <span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"grey40"</span>))</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -597,7 +732,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"oil_restaurant_team.png"</span>, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">7</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"oil_restaurant_team.png"</span>, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">7</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>This chart shows the same data in actual units rather than as an index: oil prices in dollars per barrel and restaurant sales in billions of January 2022 dollars. It uses the same format as my teammates’ reports so that results can be compared across our specific questions.</p>
@@ -605,68 +740,68 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="analysis-were-the-oil-shocks-unusual-for-restaurant-spending" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-were-the-oil-shocks-unusual-for-restaurant-spending">Analysis: Were the oil shocks unusual for restaurant spending?</h2>
-<p>The charts suggest that restaurant spending did not fall after either oil shock, but monthly data are noisy. To check whether the shock months were truly unusual, I compare them with every other month since 1992.</p>
-<p>For each month, I calculate the change in real restaurant sales between the three months before and the three months starting that month. Using three-month averages smooths out one-month spikes like the one in January 2023. I then ask: compared with all other months, how large was the change after each oil shock? If oil shocks reduced restaurant spending, the shock months should fall in the far left of the distribution, among the largest declines. I exclude 2020–2021 because the COVID-19 shutdown and reopening created extreme swings that would distort the comparison.</p>
+<p>The graphs show that restaurant spending did not decrease during either oil price shock. However, monthly data can fluctuate a lot. To see whether the changes during the two oil price shocks were unusual I compared them with historical monthly data since 1992.</p>
+<p>For each month I compared the average real restaurant sales of the previous three months with the average of the three months starting from that month. I calculated this difference using the logarithm of real sales, so it can be read as an approximate percentage change. I used three-month averages to reduce the effect of temporary spikes like the one in January 2023. I then compared the changes during the oil price shocks with changes in other months. If oil price shocks reduced restaurant spending, these months should be on the far left side of the distribution. I excluded 2020 and 2021 because restaurant spending fluctuated significantly due to COVID-19. Including these two years could affect the comparison. I also excluded the two shock months themselves, so they are compared only with ordinary months.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>long_raw <span class="ot">=</span> <span class="fu">map_dfr</span>(<span class="fu">c</span>(<span class="st">"MRTSSM722USS"</span>, <span class="st">"CUSR0000SEFV"</span>), <span class="cf">function</span>(id) {</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fredr</span>(<span class="at">series_id =</span> id, <span class="at">observation_start =</span> <span class="fu">as.Date</span>(<span class="st">"1992-01-01"</span>))</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>}) <span class="sc">|&gt;</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(date, series_id, value)</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>long <span class="ot">=</span> long_raw <span class="sc">|&gt;</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> series_id, <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(date) <span class="sc">|&gt;</span></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">CUSR0000SEFV =</span> <span class="fu">interp</span>(CUSR0000SEFV),         </span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_real_sales =</span> <span class="fu">log</span>(MRTSSM722USS <span class="sc">/</span> CUSR0000SEFV)</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>window_change <span class="ot">=</span> <span class="cf">function</span>(x, <span class="at">k =</span> <span class="dv">3</span>) {</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">=</span> <span class="fu">length</span>(x)</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">=</span> <span class="fu">rep</span>(<span class="cn">NA_real_</span>, n)</span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (t <span class="sc">&gt;</span> k <span class="sc">&amp;&amp;</span> t <span class="sc">+</span> k <span class="sc">-</span> <span class="dv">1</span> <span class="sc">&lt;=</span> n) {</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>      out[t] <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">mean</span>(x[t<span class="sc">:</span>(t <span class="sc">+</span> k <span class="sc">-</span> <span class="dv">1</span>)]) <span class="sc">-</span> <span class="fu">mean</span>(x[(t <span class="sc">-</span> k)<span class="sc">:</span>(t <span class="sc">-</span> <span class="dv">1</span>)]))</span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  out</span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>long <span class="ot">=</span> long <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">change =</span> <span class="fu">window_change</span>(log_real_sales))</span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>shock_months <span class="ot">=</span> <span class="fu">tibble</span>(</span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">shock =</span> <span class="fu">c</span>(<span class="st">"March 2022"</span>, <span class="st">"March 2026"</span>),</span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">date  =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2022-03-01"</span>, <span class="st">"2026-03-01"</span>))</span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(long <span class="sc">|&gt;</span> <span class="fu">select</span>(date, change), <span class="at">by =</span> <span class="st">"date"</span>)</span>
-<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>placebo <span class="ot">=</span> long <span class="sc">|&gt;</span></span>
-<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>date <span class="sc">%in%</span> shock_months<span class="sc">$</span>date, <span class="sc">!</span><span class="fu">is.na</span>(change),</span>
-<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>         <span class="sc">!</span>(date <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">"2020-01-01"</span>) <span class="sc">&amp;</span> date <span class="sc">&lt;=</span> <span class="fu">as.Date</span>(<span class="st">"2021-12-01"</span>)))</span>
-<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>shock_months <span class="ot">=</span> shock_months <span class="sc">|&gt;</span></span>
-<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">share_of_months_lower =</span> <span class="fu">map_dbl</span>(change, \(x) <span class="fu">mean</span>(placebo<span class="sc">$</span>change <span class="sc">&lt;=</span> x)))</span>
-<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(placebo, <span class="fu">aes</span>(change)) <span class="sc">+</span></span>
-<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.25</span>, <span class="at">fill =</span> <span class="st">"grey75"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">data =</span> shock_months, <span class="fu">aes</span>(<span class="at">xintercept =</span> change, <span class="at">color =</span> shock),</span>
-<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>             <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_text</span>(<span class="at">data =</span> shock_months,</span>
-<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">x =</span> change, <span class="at">y =</span> <span class="cn">Inf</span>, <span class="at">color =</span> shock,</span>
-<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>                <span class="at">label =</span> <span class="fu">paste0</span>(shock, <span class="st">": "</span>, <span class="fu">round</span>(change, <span class="dv">1</span>), <span class="st">"%"</span>),</span>
-<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>                <span class="at">hjust =</span> <span class="fu">ifelse</span>(change <span class="sc">&gt;</span> <span class="dv">3</span>, <span class="fl">1.05</span>, <span class="sc">-</span><span class="fl">0.05</span>)),</span>
-<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust =</span> <span class="fl">1.5</span>, <span class="at">size =</span> <span class="fl">4.5</span>) <span class="sc">+</span></span>
-<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"March 2022"</span> <span class="ot">=</span> <span class="st">"darkorange"</span>, <span class="st">"March 2026"</span> <span class="ot">=</span> <span class="st">"firebrick"</span>)) <span class="sc">+</span></span>
-<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"The 2026 oil shock was an ordinary month for restaurant spending"</span>,</span>
-<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste0</span>(<span class="st">"Change in real restaurant sales, 3 months after vs. 3 months before</span><span class="sc">\n</span><span class="st">"</span>,</span>
-<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"Every month since 1992 (excl. 2020–21). "</span>,</span>
-<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"2022 coincided with the post-COVID reopening"</span>),</span>
-<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Change in real restaurant sales (%)"</span>, <span class="at">y =</span> <span class="st">"Number of months"</span>,</span>
-<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Source: FRED (Census Bureau, BLS)"</span>) <span class="sc">+</span></span>
-<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
-<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>long_raw <span class="ot">=</span> <span class="fu">map_dfr</span>(<span class="fu">c</span>(<span class="st">"MRTSSM722USS"</span>, <span class="st">"CUSR0000SEFV"</span>), <span class="cf">function</span>(id) {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fredr</span>(<span class="at">series_id =</span> id, <span class="at">observation_start =</span> <span class="fu">as.Date</span>(<span class="st">"1992-01-01"</span>))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>}) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(date, series_id, value)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>long <span class="ot">=</span> long_raw <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> series_id, <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(date) <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">CUSR0000SEFV =</span> <span class="fu">interp</span>(CUSR0000SEFV),         </span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_real_sales =</span> <span class="fu">log</span>(MRTSSM722USS <span class="sc">/</span> CUSR0000SEFV)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>window_change <span class="ot">=</span> <span class="cf">function</span>(x, <span class="at">k =</span> <span class="dv">3</span>) {</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">=</span> <span class="fu">length</span>(x)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">=</span> <span class="fu">rep</span>(<span class="cn">NA_real_</span>, n)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (t <span class="sc">&gt;</span> k <span class="sc">&amp;&amp;</span> t <span class="sc">+</span> k <span class="sc">-</span> <span class="dv">1</span> <span class="sc">&lt;=</span> n) {</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>      out[t] <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">mean</span>(x[t<span class="sc">:</span>(t <span class="sc">+</span> k <span class="sc">-</span> <span class="dv">1</span>)]) <span class="sc">-</span> <span class="fu">mean</span>(x[(t <span class="sc">-</span> k)<span class="sc">:</span>(t <span class="sc">-</span> <span class="dv">1</span>)]))</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  out</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>long <span class="ot">=</span> long <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">change =</span> <span class="fu">window_change</span>(log_real_sales))</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>shock_months <span class="ot">=</span> <span class="fu">tibble</span>(</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">shock =</span> <span class="fu">c</span>(<span class="st">"March 2022"</span>, <span class="st">"March 2026"</span>),</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">date  =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2022-03-01"</span>, <span class="st">"2026-03-01"</span>))</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(long <span class="sc">|&gt;</span> <span class="fu">select</span>(date, change), <span class="at">by =</span> <span class="st">"date"</span>)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>placebo <span class="ot">=</span> long <span class="sc">|&gt;</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>date <span class="sc">%in%</span> shock_months<span class="sc">$</span>date, <span class="sc">!</span><span class="fu">is.na</span>(change),</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>         <span class="sc">!</span>(date <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">"2020-01-01"</span>) <span class="sc">&amp;</span> date <span class="sc">&lt;=</span> <span class="fu">as.Date</span>(<span class="st">"2021-12-01"</span>)))</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>shock_months <span class="ot">=</span> shock_months <span class="sc">|&gt;</span></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">share_of_months_lower =</span> <span class="fu">map_dbl</span>(change, \(x) <span class="fu">mean</span>(placebo<span class="sc">$</span>change <span class="sc">&lt;=</span> x)))</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(placebo, <span class="fu">aes</span>(change)) <span class="sc">+</span></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.25</span>, <span class="at">fill =</span> <span class="st">"grey75"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">data =</span> shock_months, <span class="fu">aes</span>(<span class="at">xintercept =</span> change, <span class="at">color =</span> shock),</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>             <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_text</span>(<span class="at">data =</span> shock_months,</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">x =</span> change, <span class="at">y =</span> <span class="cn">Inf</span>, <span class="at">color =</span> shock,</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>                <span class="at">label =</span> <span class="fu">paste0</span>(shock, <span class="st">": "</span>, <span class="fu">round</span>(change, <span class="dv">1</span>), <span class="st">"%"</span>),</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>                <span class="at">hjust =</span> <span class="fu">ifelse</span>(change <span class="sc">&gt;</span> <span class="dv">3</span>, <span class="fl">1.05</span>, <span class="sc">-</span><span class="fl">0.05</span>)),</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust =</span> <span class="fl">1.5</span>, <span class="at">size =</span> <span class="fl">4.5</span>) <span class="sc">+</span></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"March 2022"</span> <span class="ot">=</span> <span class="st">"darkorange"</span>, <span class="st">"March 2026"</span> <span class="ot">=</span> <span class="st">"firebrick"</span>)) <span class="sc">+</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"The 2026 oil shock was an ordinary month for restaurant spending"</span>,</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste0</span>(<span class="st">"Change in real restaurant sales, 3 months after vs. 3 months before</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"Every month since 1992 (excl. 2020–21).</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"2022 coincided with the post-COVID reopening"</span>),</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Change in real restaurant sales (%)"</span>, <span class="at">y =</span> <span class="st">"Number of months"</span>,</span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Source: FRED (Census Bureau, BLS)"</span>) <span class="sc">+</span></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -677,35 +812,65 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>shock_months <span class="sc">|&gt;</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">change =</span> <span class="fu">round</span>(change, <span class="dv">2</span>),</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">share_of_months_lower =</span> <span class="fu">round</span>(share_of_months_lower, <span class="dv">2</span>),</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">n_comparison_months =</span> <span class="fu">nrow</span>(placebo))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>shock_months <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(shock,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">change =</span> <span class="fu">round</span>(change, <span class="dv">2</span>),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">share_of_months_lower =</span> <span class="fu">round</span>(share_of_months_lower, <span class="dv">2</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">n_comparison_months =</span> <span class="fu">nrow</span>(placebo)) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Oil shock"</span>, <span class="st">"Change in real sales (%)"</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"Share of months with a smaller change"</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"Months compared"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 5
-  shock      date       change share_of_months_lower n_comparison_months
-  &lt;chr&gt;      &lt;date&gt;      &lt;dbl&gt;                 &lt;dbl&gt;               &lt;int&gt;
-1 March 2022 2022-03-01   6.02                  1                    386
-2 March 2026 2026-03-01   0.88                  0.63                 386</code></pre>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 27%">
+<col style="width: 42%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Oil shock</th>
+<th style="text-align: right;">Change in real sales (%)</th>
+<th style="text-align: right;">Share of months with a smaller change</th>
+<th style="text-align: right;">Months compared</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">March 2022</td>
+<td style="text-align: right;">6.02</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">387</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">March 2026</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">387</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<p>The histogram shows the distribution of these three-month changes across 386 comparison months since 1992. Most months fall between 0% and 2%, since restaurant spending usually grows slowly over time.</p>
-<p>The March 2026 oil shock (red line) sits near the middle of the distribution. Real restaurant sales rose 0.9%, and about 63% of all other months saw a smaller change. In other words, the 2026 shock was a completely ordinary period for restaurant spending. If the shock had reduced spending, the red line would appear near the left tail, where only about 5% of months fall.</p>
-<p>The March 2022 shock (orange line) appears at the far right, as the largest increase in the entire period. This does not mean that higher oil prices boosted restaurant spending. Instead, it reflects the recovery from COVID-19, as people returned to restaurants after the winter 2021–22 wave. Because these two events overlapped, the 2022 shock cannot isolate the effect of oil prices, which makes 2026 the cleaner test.</p>
+<p>The histogram shows the distribution of three-month changes in real restaurant sales across 387 months since 1992. Most changes are between 0% and 2% because restaurant spending usually increases slowly over time.</p>
+<p>The red line represents the March 2026 oil price shock and is located near the middle of the distribution. Real restaurant sales increased by 0.9%. About 63% of the other months had a smaller increase or a decrease. This means that the change in restaurant spending in 2026 was not unusual compared to historical data. If the oil price shock reduced restaurant spending substantially, the red line would be closer to the left tail of the distribution.</p>
+<p>The orange line represents the March 2022 oil price shock. It is located on the far right side of the distribution and shows the largest increase during the study period. However, this does not mean that higher oil prices increased restaurant spending. People were returning to restaurants after the winter COVID-19 wave. It is difficult to separate the effect of oil prices from the effect of the COVID-19 recovery in 2022. For this reason I think the 2026 oil price shock is more appropriate for examining the effect of rising oil prices on restaurant spending.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
-<p>This analysis has several limitations. First, restaurant sales are only available for the nation as a whole and are measured in dollars. If households switched from full-service restaurants to cheaper fast food, or if lower-income households cut back while others did not, these changes would not appear in national totals. Second, city restaurant prices are not seasonally adjusted, and Dallas and Houston are surveyed only every other month, which limits city-level comparisons. Third, the 2022 oil shock overlapped with high inflation and the recovery from COVID-19, so it cannot isolate the effect of oil prices. Finally, only a few months of data are available after the 2026 shock, so a delayed effect cannot be ruled out.</p>
+<p>There are several limitations in my analysis. First, restaurant sales data are only available at the national level and are measured in dollars. Some households may have switched from full-service restaurants to cheaper fast food. It is also possible that lower-income households spent less on eating out while other households did not. We cannot easily see these changes from national data. My results only show that total restaurant spending did not decrease. It does not mean that every household was unaffected by rising oil prices.</p>
+<p>Second, restaurant price data for each city are not seasonally adjusted. BLS also collects data every two months in Dallas and Houston. This makes it difficult to compare cities. Third, the 2022 oil price shock occurred during high inflation and the recovery from COVID-19. It is difficult to identify the effect of oil prices alone. Fourth, the recent retail sales data are preliminary. The Census Bureau may revise the data later. Since I used these data for the 2026 analysis, the results need to be checked again when the revised data become available. Finally, there are only a few months of data after the 2026 oil price shock. It is possible that households reduce their restaurant spending later.</p>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>My specific question asked whether changes in oil prices affect restaurant spending. Across both the 2022 and 2026 oil price shocks, real restaurant spending did not decline. In 2026, when oil prices rose sharply on their own, the change in restaurant spending was ordinary compared with every month since 1992. Restaurant prices jumped in 2022 but not in 2026, which suggests that the 2022 increase reflected broad inflation rather than oil prices alone.</p>
-<p>This finding matters for our overarching question. Eating out is one of the easiest expenses for households to cut, so if oil shocks changed consumer spending anywhere, restaurants should have shown it first. The fact that even restaurant spending held up suggests that households absorbed the 2026 oil price increase without significantly changing their behavior. This contrasts with earlier research (Gicheva, Hastings, and Villas-Boas, 2010), which found that consumers cut back on eating out when gasoline prices rise.</p>
+<p>My specific question was whether changes in oil prices affect restaurant spending. Real restaurant spending did not decrease in either 2022 or 2026 despite the increase in oil prices. Compared to monthly data since 1992 the change in restaurant spending in 2026 was not unusual. Restaurant prices increased rapidly in 2022 but not in 2026. I think this was because overall inflation was high in 2022.</p>
+<p>Eating out is one of the first expenses people can cut when money gets tight. I expected people to spend less on eating out because they had to spend more on fuel. However, my results did not show a decrease in restaurant spending. This is also consistent with our team’s overall findings on household spending. Real grocery sales decreased by only 0.7% from their initial level three months after gas prices peaked in 2026. The growth rate of consumer credit was almost the same before and after the shock. Driving also showed its usual seasonal pattern. My results are different from the previous study by Gicheva, Hastings, and Villas-Boas (2010). They found that people spent less on eating out when gasoline prices increased.</p>
 </section>
 <section id="future-work" class="level2">
 <h2 class="anchored" data-anchor-id="future-work">Future Work</h2>
-<p>With more time, I would use card-transaction data to see whether households shifted from full-service restaurants to cheaper options, which national totals cannot show. I would also extend the analysis as more months of data after the 2026 shock become available, to check for delayed effects, and compare spending across income groups and regions.</p>
+<p>If I had more time I would use credit card transaction data to see whether people changed their spending from full-service restaurants to cheaper restaurants. National data cannot show these changes. I would also analyze more months after the 2026 oil price shock to see if there is a delayed effect on restaurant spending. I would like to compare restaurant spending by income level and region as well.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>

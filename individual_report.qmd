@@ -12,21 +12,25 @@ execute:
 
 ::: {.callout-tip}
 ## Key findings
-- Real (inflation-adjusted) restaurant spending **did not fall** during either the 2022 or the 2026 oil price shock.
-- In 2026, oil prices rose sharply within a few months, but the change in restaurant spending was **ordinary**: about 63% of all months since 1992 saw a smaller change.
-- Restaurant prices jumped in 2022, during a period of high overall inflation, but **not in 2026**, when inflation was calmer.
-- Even eating out, one of the easiest expenses to cut, held up. This suggests households absorbed the 2026 oil shock without significantly changing their spending.
+
+- Real (inflation-adjusted) restaurant spending did not fall during either the 2022 or the 2026 oil price shock.
+- In 2026, oil prices rose sharply within a few months, but the change in restaurant spending was ordinary: about 63% of all months since 1992 saw a smaller change.
+- Restaurant prices jumped in 2022, during a period of high overall inflation, but not in 2026, when inflation was calmer.
+- At the national level, households kept eating out despite higher fuel costs. However, these overall trends may hide cutbacks among lower-income households or shifts to cheaper restaurants.
+
+**Note on Real Spending:** Throughout this analysis, "real" restaurant spending refers to restaurant sales adjusted for inflation. This allows me to measure changes in how much people actually eat out rather than changes caused simply by higher menu prices. For example, if restaurant sales increase by 5% but menu prices also increase by 5%, real restaurant spending remains roughly unchanged.
 :::
 
 ## Crude Awakening: How Did the 2026 Rise in Oil Prices Influence U.S. Consumer Spending and Transportation?
 
-Our overarching research question is: *How did the 2026 rise in oil prices influence U.S. consumer spending and transportation?*
+Our team's overarching question is “How increase of the oil prices in 2026 influence U.S consumer spending and transportation?”. 
 
-Each group member examines a different channel through which an oil price shock can affect households: retail and grocery spending, credit card use, vehicle miles traveled, and public transit ridership. My focus is on restaurant spending:
+As oil prices increase, households should spend more on fuel for the same amount of income, so they change their spending patterns like increasing debt, changing transportation. Each group member examines five different channels which oil price can affect households: grocery, credit card use, vehicle miles traveled, and public transit ridership. I focus on restaurant spending.
+
 
 **How does change in oil prices affect restaurant spending?**
 
-Eating out is one of the first expenses households cut when budgets tighten. Unlike groceries or commuting, a restaurant meal can easily be replaced by cooking at home. If higher gasoline prices leave households with less money for other purchases, restaurants are where we would expect to see the effect first.
+Dining out is one of the first expenses people cut when money gets tight. Unlike groceries or driving, which are difficult to cut because they are necessities, dining out can be more easily replaced by cooking at home. Therefore, if rising oil prices put pressure on household budgets, the effect should appear first and most clearly in restaurant spending. In this sense, restaurant spending serves as an early indicator for our overarching question. If restaurant spending does not decrease, it is difficult to expect people to cut other expenses that are harder to reduce.
 
 Previous research supports this expectation. Gicheva, Hastings, and Villas-Boas (2010) find that when gasoline prices rise, consumers shift spending away from food away from home and toward groceries. This raises the question of whether higher oil prices still change how much people spend at restaurants in 2026.
 
@@ -49,7 +53,6 @@ All data come from FRED (Federal Reserve Economic Data), maintained by the Feder
 | CPI: food away from home (New York, Chicago) | CUURA101SEFV, CUURA207SEFV | BLS | Monthly | No |
 | CPI: food away from home (Dallas, Houston) | CUURA316SEFV, CUURA318SEFV | BLS | Every other month | No |
 
-I download data starting in January 2021 so that year-over-year changes can be calculated from January 2022, the start of the period I analyze. Restaurant sales are reported in dollars, so I divide them by the restaurant CPI to remove the effect of rising menu prices. The result, *real restaurant sales*, measures how much people actually ate out rather than how much prices went up.
 
 ### National data
 
@@ -80,10 +83,11 @@ national_raw = map_dfr(national_ids, function(id) {
 dir.create("data", showWarnings = FALSE)
 write_csv(national_raw, "data/national_raw.csv")
 
-count(national_raw, series_id)
+count(national_raw, series_id) |>
+  knitr::kable(col.names = c("FRED series", "Months of data"))
 ```
 
-Restaurant sales have two fewer months than the other series because the Census Bureau publishes retail sales with a delay, so the most recent months are not yet available.
+I collected data starting in January 2021 to calculate year-over-year changes from January 2022. Restaurant sales are measured in dollars and can increase simply because of higher menu prices. To account for inflation I divided restaurant sales by the CPI for food away from home and set January 2021 as the base period with a value of 1. I used this CPI instead of the overall CPI because restaurant prices have increased at a different rate since 2021. Real restaurant sales therefore reflect changes in restaurant spending after adjusting for inflation.
 
 ### City data
 
@@ -107,22 +111,23 @@ write_csv(city_raw, "data/city_raw.csv")
 city_raw |>
   group_by(city) |>
   summarise(n = n(),
-            missing = sum(is.na(fafh_cpi)))
+            missing = sum(is.na(fafh_cpi))) |>
+  knitr::kable(col.names = c("City", "Months", "Missing months"))
 ```
 
 Dallas and Houston show about 36 missing months because they are surveyed only every other month, not because data were lost. New York and Chicago are each missing one month, October 2025, which I address in the next section.
 
 ## Data Cleaning
 
-Before analysis, I checked every series for missing months and gaps. Two data quality issues stood out.
+Before analysis, I checked all missing months and gaps in all series. Two data quality issues stood out to me.
 
-**1. A missing month caused by the government shutdown (recording quality).** The national CPI series have no value for October 2025. The Bureau of Labor Statistics could not collect price data during the federal government shutdown that fall, so that month was never published. Because prices change gradually from month to month, I filled this single gap with the midpoint of September and November 2025 (linear interpolation) and flagged the month as imputed. Without this step, the inflation adjustment for restaurant sales would break for that month.
+**A missing month caused by the government shutdown (recording quality).** The national CPI data for October 2025 is missing because of the government shutdown. BLS was not able to collect price data that month. I used linear interpolation to fill the missing value with the average of September and November. I chose this method because prices do not usually change much within a month. My analysis compares three-month averages. Removing October would affect six comparison periods. I created a column called cpi_imputed to indicate which value was estimated. This step was necessary to calculate real restaurant sales for October 2025.
 
-**2. Cities surveyed on different schedules (sampling quality).** BLS collects restaurant prices every month in New York and Chicago, but only every other month in Dallas and Houston. For New York and Chicago, I filled the October 2025 gap in the same way as the national data. For Dallas and Houston, I did *not* fill the missing months: filling every other month would mean making up half of the data. Instead, I only use months that were actually observed and compare each one with the same month a year earlier. Because BLS surveys the same months every year, this year-over-year comparison is always available.
+**Cities surveyed on different schedules (sampling quality).** BLS collects restaurant price data every month in New York and Chicago. However, data for Dallas and Houston are collected every two months. I calculated the percentage of months with available data for each city. I classified cities with more than 80% as monthly and the rest as bimonthly. This allows the code to identify the schedule for each city automatically. I filled the missing values for October 2025 in New York and Chicago using linear interpolation. I did not do the same for Dallas and Houston because almost half of the data would be estimated. Instead I used only the observed values. I compared each month with the same month in the previous year. This works because BLS collects data in the same months every year.
 
-City restaurant prices are also not seasonally adjusted, so year-over-year changes are the fairest way to compare cities with each other and with the national average.
+City restaurant prices are not adjusted in season, so year-over-year changes are the fairest method to compare cities with each other and with national average.
 
-Finally, I divide restaurant sales by the restaurant CPI to create *real restaurant sales*, and divide the oil price by the overall CPI to create a *real oil price*. Both are measured in January 2021 prices.
+Finally, I divide restaurant sales by the restaurant CPI to create real restaurant sales, and divide the oil price by the overall CPI to create a real oil price. Both are measured in January 2021 prices.
 
 ### National data
 
@@ -148,7 +153,11 @@ clean = national_raw |>
 
 clean |>
   filter(date >= show_start) |>
-  select(date, oil, real_oil, nominal_sales, real_sales, cpi_imputed)
+  select(date, oil, real_oil, nominal_sales, real_sales, cpi_imputed) |>
+  head(6) |>
+  knitr::kable(digits = 1,
+               col.names = c("Month", "Oil (USD)", "Real oil (USD)",
+                             "Sales (USD mn)", "Real sales (USD mn)", "CPI imputed"))
 ```
 
 
@@ -176,12 +185,13 @@ city_clean |>
   filter(date >= show_start) |>
   group_by(city, survey) |>
   summarise(months_with_yoy = sum(!is.na(yoy)),
-            imputed_months  = sum(imputed), .groups = "drop")
+            imputed_months  = sum(imputed), .groups = "drop") |>
+  knitr::kable(col.names = c("City", "Survey", "Months with YoY", "Imputed months"))
 ```
 
 ## Exploratory Data Analysis
 
-I start by looking at how oil prices and restaurant spending moved together from 2022 to 2026. Two oil price shocks stand out in this period: spring 2022, after Russia's invasion of Ukraine, and spring 2026. The shaded areas in the charts below mark these two episodes.
+I first looked at how oil prices and restaurant spending changed from 2022 to 2026. There were two major spikes in oil prices during this period. The first was in spring 2022 after Russia invaded Ukraine. The second was in spring 2026. The shaded areas in the graphs below show these two periods.
 
 ### National: oil price vs. real restaurant spending
 
@@ -213,11 +223,11 @@ ggplot(national_plot, aes(date, index, color = series)) +
   theme(legend.position = "none")
 ```
 
-Both series are shown as an index, with January 2022 set to 100, so they can be compared on the same scale.
+Both indices are set to 100 in January 2022 so they can be compared on the same basis.
 
-Real oil prices rose about 30% in early 2022 and about 70% in spring 2026. Yet real restaurant sales did not fall in either episode. In 2022, restaurant spending rose sharply, but this coincided with the recovery from COVID-19 as people returned to restaurants after the winter wave. In 2026, spending was flat just before the shock and then rose steadily, reaching its highest level of the period by late 2026.
+Real oil prices increased by approximately 30% in early 2022 and 70% in spring 2026. However, real restaurant sales did not decrease during either period. Although restaurant spending increased sharply in 2022, it coincided with the recovery from the winter COVID-19 wave as people returned to restaurants. In 2026 restaurant spending was flat right before the shock and then increased steadily. It reached its highest level during the study period by late 2026.
 
-One pattern worth noting is a spike in January 2023 that quickly reverses. Single-month jumps like this are common in monthly retail data and do not reflect a lasting change, which is why my analysis compares three-month averages rather than individual months.
+One noticeable pattern is the spike in January 2023 followed by a quick reversal. This kind of short-term spike is common in monthly retail data and does not indicate a lasting change. Therefore, my analysis compares three-month averages rather than individual months.
 
 ### Cities: restaurant price inflation
 
@@ -246,11 +256,11 @@ ggplot(city_plot, aes(date, yoy, color = city)) +
 ggsave("city_plot.png", width = 10, height = 7, dpi = 300)
 ```
 
-This chart shows how fast restaurant prices rose in each city compared with a year earlier. Circles mark Dallas and Houston, which are surveyed every other month, and triangles mark cities surveyed monthly.
+This graph shows how fast restaurant prices rose in each city compared to a year ago. Circles represent Dallas and Houston where data are collected every two months. Triangles represent New York and Chicago where data are collected every month.
 
-The two oil shocks look very different. In 2022, restaurant prices rose quickly everywhere, peaking at over 12% in Houston and Dallas, but this was also a period of the highest overall inflation in four decades. In 2026, no city saw restaurant prices jump during the shock, and the national rate stayed near 3–4%.
+The two oil price shocks show very different patterns. In 2022 restaurant prices increased rapidly in all cities and even exceeded 12% in Dallas and Houston. However, overall inflation was also at its highest level in 40 years during this period. In 2026 none of the cities experienced a sharp increase in restaurant prices during the oil price shock. The national rate stayed between 3% and 4%.
 
-Chicago is an interesting exception. Its restaurant inflation climbed to over 7% in early 2026, but it peaked *before* oil prices spiked and fell during the shock. This suggests local factors, such as labor costs, rather than oil prices drove the increase.
+Chicago is an interesting exception. Although restaurant price inflation in Chicago was over 7% in early 2026, it peaked before the oil price spike and actually decreased during the shock. I think this suggests that local factors such as labor costs may have contributed more to the increase than oil prices. 
 
 ### Oil prices and restaurant spending in actual dollars
 
@@ -293,9 +303,9 @@ This chart shows the same data in actual units rather than as an index: oil pric
 
 ## Analysis: Were the oil shocks unusual for restaurant spending?
 
-The charts suggest that restaurant spending did not fall after either oil shock, but monthly data are noisy. To check whether the shock months were truly unusual, I compare them with every other month since 1992.
+The graphs show that restaurant spending did not decrease during either oil price shock. However, monthly data can fluctuate a lot. To see whether the changes during the two oil price shocks were unusual I compared them with historical monthly data since 1992.
 
-For each month, I calculate the change in real restaurant sales between the three months before and the three months starting that month. Using three-month averages smooths out one-month spikes like the one in January 2023. I then ask: compared with all other months, how large was the change after each oil shock? If oil shocks reduced restaurant spending, the shock months should fall in the far left of the distribution, among the largest declines. I exclude 2020–2021 because the COVID-19 shutdown and reopening created extreme swings that would distort the comparison.
+For each month I compared the average real restaurant sales of the previous three months with the average of the three months starting from that month. I calculated this difference using the logarithm of real sales, so it can be read as an approximate percentage change. I used three-month averages to reduce the effect of temporary spikes like the one in January 2023. I then compared the changes during the oil price shocks with changes in other months. If oil price shocks reduced restaurant spending, these months should be on the far left side of the distribution. I excluded 2020 and 2021 because restaurant spending fluctuated significantly due to COVID-19. Including these two years could affect the comparison. I also excluded the two shock months themselves, so they are compared only with ordinary months.
 
 ```{r}
 long_raw = map_dfr(c("MRTSSM722USS", "CUSR0000SEFV"), function(id) {
@@ -349,7 +359,7 @@ ggplot(placebo, aes(change)) +
   scale_color_manual(values = c("March 2022" = "darkorange", "March 2026" = "firebrick")) +
   labs(title = "The 2026 oil shock was an ordinary month for restaurant spending",
        subtitle = paste0("Change in real restaurant sales, 3 months after vs. 3 months before\n",
-                         "Every month since 1992 (excl. 2020–21). ",
+                         "Every month since 1992 (excl. 2020–21).\n",
                          "2022 coincided with the post-COVID reopening"),
        x = "Change in real restaurant sales (%)", y = "Number of months",
        caption = "Source: FRED (Census Bureau, BLS)") +
@@ -357,30 +367,36 @@ ggplot(placebo, aes(change)) +
   theme(legend.position = "none")
 
 shock_months |>
-  mutate(change = round(change, 2),
-         share_of_months_lower = round(share_of_months_lower, 2),
-         n_comparison_months = nrow(placebo))
+  transmute(shock,
+            change = round(change, 2),
+            share_of_months_lower = round(share_of_months_lower, 2),
+            n_comparison_months = nrow(placebo)) |>
+  knitr::kable(col.names = c("Oil shock", "Change in real sales (%)",
+                             "Share of months with a smaller change",
+                             "Months compared"))
 ```
 
-The histogram shows the distribution of these three-month changes across 386 comparison months since 1992. Most months fall between 0% and 2%, since restaurant spending usually grows slowly over time.
+The histogram shows the distribution of three-month changes in real restaurant sales across `r nrow(placebo)` months since 1992. Most changes are between 0% and 2% because restaurant spending usually increases slowly over time.
 
-The March 2026 oil shock (red line) sits near the middle of the distribution. Real restaurant sales rose 0.9%, and about 63% of all other months saw a smaller change. In other words, the 2026 shock was a completely ordinary period for restaurant spending. If the shock had reduced spending, the red line would appear near the left tail, where only about 5% of months fall.
+The red line represents the March 2026 oil price shock and is located near the middle of the distribution. Real restaurant sales increased by 0.9%. About 63% of the other months had a smaller increase or a decrease. This means that the change in restaurant spending in 2026 was not unusual compared to historical data. If the oil price shock reduced restaurant spending substantially, the red line would be closer to the left tail of the distribution.
 
-The March 2022 shock (orange line) appears at the far right, as the largest increase in the entire period. This does not mean that higher oil prices boosted restaurant spending. Instead, it reflects the recovery from COVID-19, as people returned to restaurants after the winter 2021–22 wave. Because these two events overlapped, the 2022 shock cannot isolate the effect of oil prices, which makes 2026 the cleaner test.
+The orange line represents the March 2022 oil price shock. It is located on the far right side of the distribution and shows the largest increase during the study period. However, this does not mean that higher oil prices increased restaurant spending. People were returning to restaurants after the winter COVID-19 wave. It is difficult to separate the effect of oil prices from the effect of the COVID-19 recovery in 2022. For this reason I think the 2026 oil price shock is more appropriate for examining the effect of rising oil prices on restaurant spending.
 
 ## Limitations
 
-This analysis has several limitations. First, restaurant sales are only available for the nation as a whole and are measured in dollars. If households switched from full-service restaurants to cheaper fast food, or if lower-income households cut back while others did not, these changes would not appear in national totals. Second, city restaurant prices are not seasonally adjusted, and Dallas and Houston are surveyed only every other month, which limits city-level comparisons. Third, the 2022 oil shock overlapped with high inflation and the recovery from COVID-19, so it cannot isolate the effect of oil prices. Finally, only a few months of data are available after the 2026 shock, so a delayed effect cannot be ruled out.
+There are several limitations in my analysis. First, restaurant sales data are only available at the national level and are measured in dollars. Some households may have switched from full-service restaurants to cheaper fast food. It is also possible that lower-income households spent less on eating out while other households did not. We cannot easily see these changes from national data. My results only show that total restaurant spending did not decrease. It does not mean that every household was unaffected by rising oil prices.
+
+Second, restaurant price data for each city are not seasonally adjusted. BLS also collects data every two months in Dallas and Houston. This makes it difficult to compare cities. Third, the 2022 oil price shock occurred during high inflation and the recovery from COVID-19. It is difficult to identify the effect of oil prices alone. Fourth, the recent retail sales data are preliminary. The Census Bureau may revise the data later. Since I used these data for the 2026 analysis, the results need to be checked again when the revised data become available. Finally, there are only a few months of data after the 2026 oil price shock. It is possible that households reduce their restaurant spending later.
 
 ## Conclusion
 
-My specific question asked whether changes in oil prices affect restaurant spending. Across both the 2022 and 2026 oil price shocks, real restaurant spending did not decline. In 2026, when oil prices rose sharply on their own, the change in restaurant spending was ordinary compared with every month since 1992. Restaurant prices jumped in 2022 but not in 2026, which suggests that the 2022 increase reflected broad inflation rather than oil prices alone.
+My specific question was whether changes in oil prices affect restaurant spending. Real restaurant spending did not decrease in either 2022 or 2026 despite the increase in oil prices. Compared to monthly data since 1992 the change in restaurant spending in 2026 was not unusual. Restaurant prices increased rapidly in 2022 but not in 2026. I think this was because overall inflation was high in 2022.
 
-This finding matters for our overarching question. Eating out is one of the easiest expenses for households to cut, so if oil shocks changed consumer spending anywhere, restaurants should have shown it first. The fact that even restaurant spending held up suggests that households absorbed the 2026 oil price increase without significantly changing their behavior. This contrasts with earlier research (Gicheva, Hastings, and Villas-Boas, 2010), which found that consumers cut back on eating out when gasoline prices rise.
+Eating out is one of the first expenses people can cut when money gets tight. I expected people to spend less on eating out because they had to spend more on fuel. However, my results did not show a decrease in restaurant spending. This is also consistent with our team's overall findings on household spending. Real grocery sales decreased by only 0.7% from their initial level three months after gas prices peaked in 2026. The growth rate of consumer credit was almost the same before and after the shock. Driving also showed its usual seasonal pattern. My results are different from the previous study by Gicheva, Hastings, and Villas-Boas (2010). They found that people spent less on eating out when gasoline prices increased.
 
 ## Future Work
 
-With more time, I would use card-transaction data to see whether households shifted from full-service restaurants to cheaper options, which national totals cannot show. I would also extend the analysis as more months of data after the 2026 shock become available, to check for delayed effects, and compare spending across income groups and regions.
+If I had more time I would use credit card transaction data to see whether people changed their spending from full-service restaurants to cheaper restaurants. National data cannot show these changes. I would also analyze more months after the 2026 oil price shock to see if there is a delayed effect on restaurant spending. I would like to compare restaurant spending by income level and region as well.
 
 ## References
 
