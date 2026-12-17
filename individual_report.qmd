@@ -248,7 +248,7 @@ ggplot(city_plot, aes(date, yoy, color = city)) +
   geom_line(linewidth = 0.9) +
   geom_point(aes(shape = survey), size = 2) +
   labs(title = "Restaurant price inflation by city",
-       subtitle = "Food-away-from-home CPI, % change from a year earlier. Shaded: 2022 and 2026 oil shocks",
+       subtitle = "Food-away-from-home CPI, % change from a year earlier\nShaded: 2022 and 2026 oil shocks",
        x = NULL, y = "Year-over-year change (%)", color = NULL, shape = "BLS survey",
        caption = "Dallas and Houston are surveyed every other month. Source: FRED (BLS)") +
   theme_minimal(base_size = 12)
